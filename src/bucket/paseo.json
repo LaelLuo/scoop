@@ -1,20 +1,20 @@
 {
-    "version": "0.17.4",
+    "version": "0.18.2",
     "description": "Orchestrate multiple coding agents from desktop and mobile",
     "homepage": "https://paseo.sh",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/getpaseo/paseo/releases/download/v0.17.4/Paseo-Setup-0.17.4-x64.exe#/dl.7z",
-            "hash": "954493310a1effdd57ae2bbec59bbc623cc11e10c55ac7464a2bd5c631a6228d",
+            "url": "https://github.com/getpaseo/paseo/releases/download/v0.18.2/Paseo-Setup-0.18.2-x64.exe#/dl.7z",
+            "hash": "a56816f72f43c5d3fe6dbbf3551131826a2d913bc63ea7cde632d4a12e3995c5",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
             ]
         },
         "arm64": {
-            "url": "https://github.com/getpaseo/paseo/releases/download/v0.17.4/Paseo-Setup-0.17.4-arm64.exe#/dl.7z",
-            "hash": "ee69864ed4b85c3dbe33860cbf4165bb8fe1cfd136e9e01518816ef547129aef",
+            "url": "https://github.com/getpaseo/paseo/releases/download/v0.18.2/Paseo-Setup-0.18.2-arm64.exe#/dl.7z",
+            "hash": "2a285099469bd7ae12aa7b61fb41c5e3fdd2b9e16d0ff69116a0bcd14cd073f9",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
@@ -55,12 +55,20 @@
                 "target": "$persist_dir/roaming",
                 "strategy": "symlink",
                 "ensureTarget": true
+            },
+            {
+                "label": "updater",
+                "source": "LocalAppData/@getpaseodesktop-updater",
+                "target": "$persist_dir/updater-blocker",
+                "strategy": "symlink",
+                "ensureTarget": true,
+                "targetType": "file"
             }
         ]
     },
     "notes": [
         "本清单复制自 extras/paseo，目的是加入 portableProfile 便携化。",
         "数据目录是 %USERPROFILE%\\.paseo（服务器数据）和 Electron userData %APPDATA%\\Paseo。",
-        "便携化会把这两个目录映射到 Scoop persist；请用 scoop update paseo 更新，并尽量关闭应用内自动更新。"
+        "便携化会把这两个目录映射到 Scoop persist；%LOCALAPPDATA%\\@getpaseodesktop-updater 是 resources/app-update.yml 指定的 electron-updater 缓存目录，已用指向 persist\\updater-blocker 的文件符号链接拦截应用内更新。更新请用 scoop update paseo。"
     ]
 }
