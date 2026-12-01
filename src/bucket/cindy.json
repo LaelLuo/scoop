@@ -1,12 +1,12 @@
 {
-    "version": "0.1.145",
+    "version": "0.1.150",
     "description": "An open-source, out-of-the-box AI agent. Cross-device sessions stay on the original machine.",
     "homepage": "https://cindy.app",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/makecindy/cindy/releases/download/v0.1.145/cindy-0.1.145-win32-x64-global.exe#/dl.7z",
-            "hash": "9f7ed6736544b8f8595e8baefd56994eab6f8e7e60302b5ee38897c85a911283",
+            "url": "https://github.com/makecindy/cindy/releases/download/v0.1.150/cindy-0.1.150-win32-x64-global.exe#/dl.7z",
+            "hash": "21d9b490275780938cf2d3d4614b3fb974c12e56e8c3f435b3bee89c41ce1062",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse -ErrorAction SilentlyContinue"
@@ -22,9 +22,10 @@
     "notes": [
         "这是 Cindy 国际版（global）构建，默认连接官方国际区云服务。中国区账号请安装 cindy-cn。",
         "跨设备续接、记忆和 Skills 同步依赖官方账号；选择 Skip Sign-In 时这些服务端能力不可用。",
-        "项目文件留在原机器，不是整盘同步。请用 scoop update cindy 更新。",
+        "项目文件留在原机器，不是整盘同步。已拦截应用内自动更新；请用 scoop update cindy 更新。",
         "国际版 Electron userData 是 %APPDATA%\\CindyGlobal；应用还会把共享技能写入 %APPDATA%\\Cindy。便携化会把这两处分别映射到各自 Scoop persist；不要与 cindy-cn 同时安装。",
-        "%APPDATA%\\Cindy 整目录（含共享技能及其内部 .active 链接）统一映射到 persist\\roaming-appdata-cindy。"
+        "%APPDATA%\\Cindy 整目录（含共享技能及其内部 .active 链接）统一映射到 persist\\roaming-appdata-cindy。",
+        "应用内显示“更新已就绪”时请忽略，用 scoop update cindy 升级，不要点“立即重启”。"
     ],
     "checkver": {
         "github": "https://github.com/makecindy/cindy"
@@ -44,6 +45,14 @@
                 "target": "$persist_dir/roaming",
                 "strategy": "symlink",
                 "ensureTarget": true
+            },
+            {
+                "label": "updater",
+                "source": "AppData/CindyGlobal/updates",
+                "target": "$persist_dir/updater-blocker",
+                "strategy": "symlink",
+                "ensureTarget": true,
+                "targetType": "file"
             },
             {
                 "label": "roaming-appsettings",
