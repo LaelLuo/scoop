@@ -36,16 +36,16 @@ scoop update lael-ai/<manifest-name>
 
 ## 清单一览
 
-目前 bucket 收录 20+ 款 AI IDE、Agent、MCP 工具及开发辅助组件，可大致分为：
+当前完整清单**以 `bucket/` 目录为准**，本 README 不维护静态数量或全量名单，避免与构建产物漂移。清单大致覆盖：
 
 - **AI IDE / Agent**：Cursor、Trae（国内 / 国际版）、Kiro、CodeBuddy、Codex Flow、本地 Virtual Browser 等。
 - **本地 LLM 与 MCP 工具**：LM Studio、OOMOL Studio、Anytype、MCP Language Server、Codex Rust、Cunzhi。
 - **工程效率工具**：bun、pnpm、PocketBase、Puro、Project Graph、droid CLI、Feishu 等。
 
-想了解完整清单，可直接浏览 `bucket/` 目录或运行：
+查看当前完整清单：
 
 ```pwsh
-Get-ChildItem bucket | Select-Object -ExpandProperty Name
+Get-ChildItem bucket/*.json | Select-Object -ExpandProperty Name
 ```
 
 如需查看单个清单详情，执行 `Get-Content bucket/<manifest>.json` 或使用 `jq`/`ast-grep` 等工具即可。
