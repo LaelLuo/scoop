@@ -1,12 +1,12 @@
 {
-    "version": "0.9.0",
+    "version": "1.0.0",
     "description": "Codex 历史会话与多项目协作的图形化工作流助手",
     "homepage": "https://github.com/lulu-sk/CodexFlow",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lulu-sk/CodexFlow/releases/download/v0.9.0/CodexFlow-v0.9.0-win-x64-portable.zip",
-            "hash": "995cb80bd468712f4d847c1f8e17100cf896a1d69d3e24cc8379739fee3db1df"
+            "url": "https://github.com/lulu-sk/CodexFlow/releases/download/v1.0.0/CodexFlow-v1.0.0-win-x64-portable.zip",
+            "hash": "1939fdc60f25bf3f86fff6e52b99b67200a6ccc0e8bb00704d6bdd82da52def5"
         }
     },
     "extract_dir": "win-unpacked",
