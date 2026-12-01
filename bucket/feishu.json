@@ -5,11 +5,11 @@
         "identifier": "EULA",
         "url": "https://www.feishu.cn/en/terms"
     },
-    "version": "8.8.7",
+    "version": "8.9.9",
     "architecture": {
         "64bit": {
-            "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/540b9346/Feishu-win32_x64-8.8.7-signed.exe#/feishu-8.8.7.7z",
-            "hash": "md5:98cf65306253b789abaffb65d6794b95"
+            "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/e4879986/Feishu-win32_x64-8.9.9-signed.exe#/feishu-8.9.9.7z",
+            "hash": "md5:c4a4015f71b5df487450fa596f0021f9"
         }
     },
     "extract_to": "app",
