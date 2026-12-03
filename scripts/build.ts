@@ -25,6 +25,7 @@ type PortableMapping = {
     strategy?: string;
     ensureTarget?: boolean;
     targetType?: "file" | "directory";
+    sharedWith?: string[];
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -407,7 +408,12 @@ function renderMapping(mapping: PortableMapping): string {
         throw new Error(`unsupported targetType '${mapping.targetType}'`);
     }
 
-    return `@{ Label = ${toPsLiteral(label)}; Source = ${toPsLiteral(mapping.source)}; Target = ${toPsLiteral(mapping.target)}; Strategy = ${toPsLiteral(strategy)}; EnsureTarget = ${ensure ? "$true" : "$false"}; TargetType = ${toPsLiteral(targetType)} }`;
+    let result = `@{ Label = ${toPsLiteral(label)}; Source = ${toPsLiteral(mapping.source)}; Target = ${toPsLiteral(mapping.target)}; Strategy = ${toPsLiteral(strategy)}; EnsureTarget = ${ensure ? "$true" : "$false"}; TargetType = ${toPsLiteral(targetType)}`;
+    if (Array.isArray(mapping.sharedWith) && mapping.sharedWith.length > 0) {
+        const names = mapping.sharedWith.map((n) => toPsLiteral(n)).join(", ");
+        result += `; SharedWith = @(${names})`;
+    }
+    return result + " }";
 }
 
 function toPsLiteral(value: string): string {

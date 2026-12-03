@@ -249,6 +249,24 @@ function New-PortableSymlink {
     }
 }
 
+function Test-PortableSharedLinkInUse {
+    param(
+        [string]$Dir,
+        [string[]]$SharedWith
+    )
+    if (-not $SharedWith -or $SharedWith.Count -eq 0) { return $false }
+    # $Dir 形如 <apps根>\<包名>\current：求 apps 根与自身包名
+    $current = [System.IO.Path]::GetFullPath($Dir).TrimEnd('\\','/')
+    $self = Split-Path -Leaf $current
+    $appsRoot = Split-Path -Parent (Split-Path -Parent $current)
+    if (-not (Test-Path -LiteralPath $appsRoot -PathType Container)) { return $false }
+    foreach ($name in $SharedWith) {
+        if ($name -eq $self) { continue }
+        if (Test-Path -LiteralPath (Join-Path $appsRoot "$name\current") -PathType Container) { return $true }
+    }
+    return $false
+}
+
 function Remove-PortableLink {
     param(
         [string]$Link,
@@ -322,7 +340,13 @@ function Invoke-PortableMappings {
             }
         }
         else {
-            Remove-PortableLink -Link $sourcePath -Log:$Log
+            $sharedWith = $mapping.SharedWith
+            if ($sharedWith -and (Test-PortableSharedLinkInUse -Dir $Context.Dir -SharedWith $sharedWith)) {
+                if ($Log) { info "[Portable Mode] Kept shared link $sourcePath (another listed app is still installed)" }
+            }
+            else {
+                Remove-PortableLink -Link $sourcePath -Log:$Log
+            }
         }
     }
 }
