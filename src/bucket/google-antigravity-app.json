@@ -1,5 +1,5 @@
 {
-    "version": "2.37.0",
+    "version": "2.38.0",
     "description": "Google Antigravity 的独立 agent 指挥中心桌面应用。",
     "homepage": "https://antigravity.google/",
     "license": {
@@ -8,16 +8,16 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/windows-x64/Antigravity-x64.exe#/dl.7z",
-            "hash": "0c39c2d75357323b744a3a1d3776c25155875bd591f81918d47f7d7f644ba849",
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-x64/Antigravity-x64.exe#/dl.7z",
+            "hash": "e550779e15250e2e441ccc6940a653c4b053204c05ccccd344f6163c880243f2",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\" -Recurse -Force -ErrorAction SilentlyContinue"
             ]
         },
         "arm64": {
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/windows-arm/Antigravity-arm64.exe#/dl.7z",
-            "hash": "506b3185b26f133228ed9dff6711af73d118881682410ce41b73aa9fdf3e045f",
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-arm/Antigravity-arm64.exe#/dl.7z",
+            "hash": "92e5773a2fff42e3d8e7f02bf9bf47a15473aee002d6364bdf769bede5f9e670",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\" -Recurse -Force -ErrorAction SilentlyContinue"
@@ -46,31 +46,24 @@
         }
     },
     "checkver": {
-        "script": [
-            "try {",
-            "  $page = Invoke-WebRequest -Uri 'https://antigravity.google/download/' -UseBasicParsing -TimeoutSec 30",
-            "  $x64 = [regex]::Match($page.Content, '<a [^>]*href=\"(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-x64/Antigravity-x64\\.exe)\"[^>]*data-download-type=\"hub windows\"[^>]*data-hub-platform=\"windows-x64\"')",
-            "  $arm64 = [regex]::Match($page.Content, '<a [^>]*href=\"(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-arm/Antigravity-arm64\\.exe)\"[^>]*data-download-type=\"hub windows\"[^>]*data-hub-platform=\"windows-arm64\"')",
-            "  if ($x64.Success -and $arm64.Success) {",
-            "    $x64Version = [regex]::Match($x64.Groups['url'].Value, '/antigravity-hub/(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)-')",
-            "    $arm64Version = [regex]::Match($arm64.Groups['url'].Value, '/antigravity-hub/(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)-')",
-            "    if ($x64Version.Success -and $arm64Version.Success -and $x64Version.Groups['v'].Value -eq $arm64Version.Groups['v'].Value) {",
-            "      Write-Output ($x64.Groups['url'].Value + \"`n\" + $arm64.Groups['url'].Value)",
-            "    }",
-            "  }",
-            "} catch {",
-            "}",
-            ""
-        ],
-        "regex": "(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9]+/windows-x64/Antigravity-x64\\.exe)[\\s\\S]*?(?<armurl>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-arm/Antigravity-arm64\\.exe)"
+        "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml",
+        "regex": "antigravity-hub/(?<version>[\\d.]+)-(?<build>\\d+)/"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "$matchUrl"
+                "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/$version-$matchBuild/windows-x64/Antigravity-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
             },
             "arm64": {
-                "url": "$matchArmurl"
+                "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/$version-$matchBuild/windows-arm/Antigravity-arm64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-win.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
             }
         }
     },

@@ -8,7 +8,7 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-x64/Antigravity-x64.exe",
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-x64/Antigravity-x64.exe#/dl.7z",
             "hash": "e550779e15250e2e441ccc6940a653c4b053204c05ccccd344f6163c880243f2",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
@@ -16,7 +16,7 @@
             ]
         },
         "arm64": {
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-arm/Antigravity-arm64.exe",
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/windows-arm/Antigravity-arm64.exe#/dl.7z",
             "hash": "92e5773a2fff42e3d8e7f02bf9bf47a15473aee002d6364bdf769bede5f9e670",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
@@ -31,31 +31,24 @@
         ]
     ],
     "checkver": {
-        "script": [
-            "try {",
-            "  $page = Invoke-WebRequest -Uri 'https://antigravity.google/download/' -UseBasicParsing -TimeoutSec 30",
-            "  $x64 = [regex]::Match($page.Content, '<a [^>]*href=\"(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-x64/Antigravity-x64\\.exe)\"[^>]*data-download-type=\"hub windows\"[^>]*data-hub-platform=\"windows-x64\"')",
-            "  $arm64 = [regex]::Match($page.Content, '<a [^>]*href=\"(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-arm/Antigravity-arm64\\.exe)\"[^>]*data-download-type=\"hub windows\"[^>]*data-hub-platform=\"windows-arm64\"')",
-            "  if ($x64.Success -and $arm64.Success) {",
-            "    $x64Version = [regex]::Match($x64.Groups['url'].Value, '/antigravity-hub/(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)-')",
-            "    $arm64Version = [regex]::Match($arm64.Groups['url'].Value, '/antigravity-hub/(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)-')",
-            "    if ($x64Version.Success -and $arm64Version.Success -and $x64Version.Groups['v'].Value -eq $arm64Version.Groups['v'].Value) {",
-            "      Write-Output ($x64.Groups['url'].Value + \"`n\" + $arm64.Groups['url'].Value)",
-            "    }",
-            "  }",
-            "} catch {",
-            "}",
-            ""
-        ],
-        "regex": "(?<url>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9]+/windows-x64/Antigravity-x64\\.exe)[\\s\\S]*?(?<armurl>https://storage\\.googleapis\\.com/antigravity-public/antigravity-hub/[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+/windows-arm/Antigravity-arm64\\.exe)"
+        "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml",
+        "regex": "antigravity-hub/(?<version>[\\d.]+)-(?<build>\\d+)/"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "$matchUrl"
+                "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/$version-$matchBuild/windows-x64/Antigravity-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
             },
             "arm64": {
-                "url": "$matchArmurl"
+                "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/$version-$matchBuild/windows-arm/Antigravity-arm64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-win.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
             }
         }
     },
@@ -289,6 +282,23 @@
         "        throw \"[Portable Mode] Failed to create SymbolicLink $Link -> $Target\"",
         "    }",
         "}",
+        "function Test-PortableSharedLinkInUse {",
+        "    param(",
+        "        [string]$Dir,",
+        "        [string[]]$SharedWith",
+        "    )",
+        "    if (-not $SharedWith -or $SharedWith.Count -eq 0) { return $false }",
+        "    # $Dir 形如 <apps根>\\<包名>\\current：求 apps 根与自身包名",
+        "    $current = [System.IO.Path]::GetFullPath($Dir).TrimEnd('\\\\','/')",
+        "    $self = Split-Path -Leaf $current",
+        "    $appsRoot = Split-Path -Parent (Split-Path -Parent $current)",
+        "    if (-not (Test-Path -LiteralPath $appsRoot -PathType Container)) { return $false }",
+        "    foreach ($name in $SharedWith) {",
+        "        if ($name -eq $self) { continue }",
+        "        if (Test-Path -LiteralPath (Join-Path $appsRoot \"$name\\current\") -PathType Container) { return $true }",
+        "    }",
+        "    return $false",
+        "}",
         "function Remove-PortableLink {",
         "    param(",
         "        [string]$Link,",
@@ -353,7 +363,13 @@
         "            }",
         "        }",
         "        else {",
-        "            Remove-PortableLink -Link $sourcePath -Log:$Log",
+        "            $sharedWith = $mapping.SharedWith",
+        "            if ($sharedWith -and (Test-PortableSharedLinkInUse -Dir $Context.Dir -SharedWith $sharedWith)) {",
+        "                if ($Log) { info \"[Portable Mode] Kept shared link $sourcePath (another listed app is still installed)\" }",
+        "            }",
+        "            else {",
+        "                Remove-PortableLink -Link $sourcePath -Log:$Log",
+        "            }",
         "        }",
         "    }",
         "}",
@@ -587,6 +603,23 @@
         "        throw \"[Portable Mode] Failed to create SymbolicLink $Link -> $Target\"",
         "    }",
         "}",
+        "function Test-PortableSharedLinkInUse {",
+        "    param(",
+        "        [string]$Dir,",
+        "        [string[]]$SharedWith",
+        "    )",
+        "    if (-not $SharedWith -or $SharedWith.Count -eq 0) { return $false }",
+        "    # $Dir 形如 <apps根>\\<包名>\\current：求 apps 根与自身包名",
+        "    $current = [System.IO.Path]::GetFullPath($Dir).TrimEnd('\\\\','/')",
+        "    $self = Split-Path -Leaf $current",
+        "    $appsRoot = Split-Path -Parent (Split-Path -Parent $current)",
+        "    if (-not (Test-Path -LiteralPath $appsRoot -PathType Container)) { return $false }",
+        "    foreach ($name in $SharedWith) {",
+        "        if ($name -eq $self) { continue }",
+        "        if (Test-Path -LiteralPath (Join-Path $appsRoot \"$name\\current\") -PathType Container) { return $true }",
+        "    }",
+        "    return $false",
+        "}",
         "function Remove-PortableLink {",
         "    param(",
         "        [string]$Link,",
@@ -651,7 +684,13 @@
         "            }",
         "        }",
         "        else {",
-        "            Remove-PortableLink -Link $sourcePath -Log:$Log",
+        "            $sharedWith = $mapping.SharedWith",
+        "            if ($sharedWith -and (Test-PortableSharedLinkInUse -Dir $Context.Dir -SharedWith $sharedWith)) {",
+        "                if ($Log) { info \"[Portable Mode] Kept shared link $sourcePath (another listed app is still installed)\" }",
+        "            }",
+        "            else {",
+        "                Remove-PortableLink -Link $sourcePath -Log:$Log",
+        "            }",
         "        }",
         "    }",
         "}",
