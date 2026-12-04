@@ -1,12 +1,12 @@
 {
-    "version": "1.4.288",
+    "version": "1.4.290",
     "description": "The next-gen IDE for working with a fleet of parallel agents.",
     "homepage": "https://onorca.dev",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.288/orca-windows-setup.exe#/dl.7z",
-            "hash": "sha512:08a815286825dda90654e5d6d2cbce5cdae0c3264321cfc9312fe105e368733a6f02c8a126609d55b0f9e5a38771bdd33123f4eca7522bccbc37f377d61831ca",
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.290/orca-windows-setup.exe#/dl.7z",
+            "hash": "sha512:f96aed5182d8b7a493ecb7109a7855324258afd390441f50a46e165b4881dc2569a8340352e5998334f0e620803eeeebb755a740f334e884364c9ebf4d88ad0c",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\*.nsi\" -Recurse"
