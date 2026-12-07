@@ -1,12 +1,12 @@
 {
-    "version": "2.1.337",
+    "version": "2.1.339",
     "description": "Anthropic 官方 Claude Code CLI（原生二进制版，irm claude.ai/install.ps1 同源；区别于 claude 清单的桌面版）。",
     "homepage": "https://claude.ai/claude-code",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-win32-x64.zip",
-            "hash": "b153e5b55be19df57485f9a905975fbd62f2f4710b10d33d003e192389e7e692"
+            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.339/claude-win32-x64.zip",
+            "hash": "d3090a2f28be7a341d4331b623f72767732765466bf447842b7b29b1e3421e0c"
         }
     },
     "bin": "claude.exe",
