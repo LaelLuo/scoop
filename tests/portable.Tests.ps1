@@ -175,4 +175,63 @@ Describe 'portable.psm1 symlink mappings' {
             Remove-Item -LiteralPath $crossRoot -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
+
+    It 'keeps a shared link when another listed app is still installed' {
+        # Scoop hook passes <apps root>\<self>\<version>; a sibling cindy-cn install must keep the shared link.
+        $appsRoot = Join-Path $fx.Root 'apps'
+        $selfDir = Join-Path $appsRoot 'cindy\0.1.166'
+        New-Item -ItemType Directory -Path $selfDir, (Join-Path $appsRoot 'cindy-cn\0.1.160'), (Join-Path $appsRoot 'cindy-cn\current') -Force | Out-Null
+        $sharedMapping = @{ Label = 'roaming-shared'; Source = 'AppData/MyApp'; Target = '$persist_dir/roaming'; Strategy = 'symlink'; EnsureTarget = $true; TargetType = 'directory'; SharedWith = @('cindy', 'cindy-cn') }
+
+        Invoke-PortableMappings -Action Install -Context @{ Dir = $selfDir; PersistDir = $fx.Persist } -Mappings @($sharedMapping)
+        { Invoke-PortableMappings -Action Uninstall -Context @{ Dir = $selfDir; PersistDir = $fx.Persist } -Mappings @($sharedMapping) -Log } | Should -Not -Throw
+
+        Get-LinkState $dirLink | Should -Be "SymbolicLink->$dirTarget"
+    }
+
+    It 'removes a shared link when no sibling app is installed' {
+        $appsRoot = Join-Path $fx.Root 'apps'
+        $selfDir = Join-Path $appsRoot 'cindy\0.1.166'
+        New-Item -ItemType Directory -Path $selfDir -Force | Out-Null
+        $sharedMapping = @{ Label = 'roaming-shared'; Source = 'AppData/OtherApp'; Target = '$persist_dir/roaming'; Strategy = 'symlink'; EnsureTarget = $true; TargetType = 'directory'; SharedWith = @('cindy', 'cindy-cn') }
+        $sharedLink = Join-Path $fx.AppData 'OtherApp'
+
+        Invoke-PortableMappings -Action Install -Context @{ Dir = $selfDir; PersistDir = $fx.Persist } -Mappings @($sharedMapping)
+        Invoke-PortableMappings -Action Uninstall -Context @{ Dir = $selfDir; PersistDir = $fx.Persist } -Mappings @($sharedMapping)
+
+        Get-LinkState $sharedLink | Should -Be 'missing'
+    }
+
+    It 'migrates into a target containing an app-owned link without rejecting it' {
+        New-Item -ItemType Directory -Path $dirLink -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $dirLink 'settings.json') -Value 'fresh' -NoNewline
+        New-Item -ItemType Directory -Path $dirTarget -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $dirTarget 'settings.json') -Value 'persist' -NoNewline
+        $foreign = Join-Path $fx.Root 'codex-auth.json'
+        Set-Content -LiteralPath $foreign -Value 'token' -NoNewline
+        New-Item -ItemType SymbolicLink -Path (Join-Path $dirTarget 'auth.json') -Target $foreign | Out-Null
+
+        { Invoke-PortableMappings -Action Install -Context $fx.Context -Mappings @($dirMapping) } | Should -Throw '*both hold different data*'
+
+        # Same content on both sides: the target link is ignored, the source is renamed, link created.
+        Set-Content -LiteralPath (Join-Path $dirLink 'settings.json') -Value 'persist' -NoNewline
+        Invoke-PortableMappings -Action Install -Context $fx.Context -Mappings @($dirMapping)
+
+        Get-LinkState $dirLink | Should -Be "SymbolicLink->$dirTarget"
+        Get-Content -LiteralPath (Join-Path $dirLink 'settings.json') -Raw | Should -Be 'persist'
+        (Get-Item -LiteralPath (Join-Path $dirLink 'auth.json') -Force).LinkType | Should -Be 'SymbolicLink'
+        @(Get-ChildItem -LiteralPath $fx.AppData -Force -Directory | Where-Object Name -like 'MyApp.scoop-portable-backup*').Count | Should -Be 1
+    }
+
+    It 'still rejects a link inside the source during migration' {
+        New-Item -ItemType Directory -Path $dirLink -Force | Out-Null
+        $foreign = Join-Path $fx.Root 'foreign.txt'
+        Set-Content -LiteralPath $foreign -Value 'token' -NoNewline
+        New-Item -ItemType SymbolicLink -Path (Join-Path $dirLink 'auth.json') -Target $foreign | Out-Null
+
+        { Invoke-PortableMappings -Action Install -Context $fx.Context -Mappings @($dirMapping) } | Should -Throw '*Link found inside*'
+
+        Get-LinkState $dirLink | Should -Be 'plain'
+        @(Get-ChildItem -LiteralPath $dirLink -Force | Where-Object Name -ne 'auth.json').Count | Should -Be 0
+    }
 }
