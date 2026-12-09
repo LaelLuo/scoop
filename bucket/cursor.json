@@ -1,5 +1,5 @@
 {
-    "version": "3.33.34",
+    "version": "3.33.38",
     "description": "Built to make you extraordinarily productive, Cursor is the best way to code with AI.",
     "homepage": "https://www.cursor.com/",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/win32/x64/user-setup/CursorUserSetup-x64-3.33.34.exe",
-            "hash": "06bd29e76c3f409e8db882b162c605270b9228dc520574e60ff75d2bf827c63d"
+            "url": "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/win32/x64/user-setup/CursorUserSetup-x64-3.33.38.exe",
+            "hash": "068f8a769e27d462d72b98f1638280311b208f8345f64df29a5d80f6d231c33a"
         }
     },
     "innosetup": true,
