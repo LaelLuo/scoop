@@ -1,12 +1,12 @@
 {
     "homepage": "https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools.html",
     "description": "The official devtool to develop and debug WeChat Mini Programs",
-    "version": "2.02.2611301",
+    "version": "2.02.2612010",
     "license": "Freeware",
     "architecture": {
         "64bit": {
             "url": "https://servicewechat.com/wxa-dev-logic/download_redirect?type=x64&from=mpwiki&version_type=1#/installer.exe",
-            "hash": "93695a4cb643e5d6c81c453b042c27e18d1c122f268732ec63cdc17639098e54"
+            "hash": "f4d0957195f213b0e1c3fc39e7614fa7eda9cab2069b3300b69f702e88664465"
         },
         "32bit": {
             "url": "https://servicewechat.com/wxa-dev-logic/download_redirect?type=ia32&from=mpwiki&download_version=2012510290&version_type=1#/installer.exe",
@@ -14,9 +14,7 @@
         }
     },
     "installer": {
-        "script": [
-            "Expand-7zipArchive \"$dir\\installer.exe\" \"$dir\\app\" -Removal"
-        ]
+        "script": "Expand-7zipArchive \"$dir\\installer.exe\" \"$dir\\app\" -Removal"
     },
     "shortcuts": [
         [
