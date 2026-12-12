@@ -1,12 +1,12 @@
 {
-    "version": "1.32.2",
+    "version": "1.33.0",
     "description": "Factory CLI（droid）命令行工具，用于连接 Factory 平台与本地开发环境。",
     "homepage": "https://docs.factory.ai/cli/getting-started/overview",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://downloads.factory.ai/factory-cli/releases/1.32.2/windows/x64/droid.exe",
-            "hash": "8f8b840763a8c7a2faff28c3fe6f695fa19cbea4abedaabe59fa09985f18cee8"
+            "url": "https://downloads.factory.ai/factory-cli/releases/1.33.0/windows/x64/droid.exe",
+            "hash": "957200872a65580f457ece68787834937b88165afdbe3c6d3e52c7a1e3e868a4"
         }
     },
     "bin": "droid.exe",
