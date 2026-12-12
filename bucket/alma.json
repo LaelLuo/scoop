@@ -1,5 +1,5 @@
 {
-    "version": "0.4.2446",
+    "version": "0.4.2574",
     "description": "A powerful harness of its own, and the best herdr GUI.",
     "homepage": "https://alma.now",
     "license": "Proprietary",
@@ -15,8 +15,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2446/alma-0.4.2446-win-x64.exe#/dl.7z",
-            "hash": "sha512:2e3ef363ebe044a5ee29ad2658ffe89333ae1e7538ad0937676b2311f1eeb86265bac62854feaae19ff927b653f3497d9060497b2f6f0456d578e5df7ac99290"
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2574/alma-0.4.2574-win-x64.exe#/dl.7z",
+            "hash": "sha512:5c802ccb7831968894712092ae7c45f4251273207e4f1837ce44900c394f7576db7aadb8c6cb601b8b8e9545e1547f4e62f2628679b34019ece5811e63f6936b"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue",
