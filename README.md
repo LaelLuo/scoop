@@ -7,7 +7,7 @@
 ## Bucket 简介
 
 - 聚焦 AI IDE、Agent、MCP 生态与本地 LLM 工具，如 Cursor、Trae、LM Studio、OOMOL 等。
-- 兼容常用的前端/后端辅助工具（bun、pnpm、PocketBase、Puro），方便在同一 bucket 内完成环境搭建。
+- 兼容常用的前端/后端辅助工具（bun、pnpm、Puro），方便在同一 bucket 内完成环境搭建。
 - 中文/英文双语软件并存，并针对需要登录或多目录数据的应用补充了 post-install 逻辑，开箱即可便携使用。
 - `deprecated/` 用于存放下线的旧版本，方便追溯历史配置。
 
@@ -40,7 +40,7 @@ scoop update lael-ai/<manifest-name>
 
 - **AI IDE / Agent**：Cursor、Trae（国内 / 国际版）、Kiro、CodeBuddy、Codex Flow、本地 Virtual Browser 等。
 - **本地 LLM 与 MCP 工具**：LM Studio、OOMOL Studio、Anytype、MCP Language Server、Codex Rust、Cunzhi。
-- **工程效率工具**：bun、pnpm、PocketBase、Puro、Project Graph、droid CLI、Feishu 等。
+- **工程效率工具**：bun、pnpm、Puro、droid CLI、Feishu 等。
 
 查看当前完整清单：
 

@@ -39,8 +39,7 @@ $StatePath  = Join-Path $AuDir 'state.json'
 $WebhookCfg = Join-Path $env:USERPROFILE '.config\scoop-nightly\webhook.json'
 $Utf8NoBom  = [System.Text.UTF8Encoding]::new($false)
 
-# 运行中也不唤醒的软件（bot 自身守护进程常驻，必然「正在运行」）
-$IgnoreRunningWake = @('grok-bot')
+$IgnoreRunningWake = @()
 $SkipWakeNights = 3       # 同一软件连续被跳过多少晚后唤醒
 $AvailWakeNights = 2      # 清单 available 连续多少晚后唤醒
 
@@ -520,7 +519,7 @@ try {
         foreach ($a in $newSkipped.Keys) {
             $n = $newSkipped[$a].nights
             if ($n -ge $SkipWakeNights -and $IgnoreRunningWake -notcontains $a) { Add-Reason "软件连续 $n 晚因运行中被跳过：$a" }
-            elseif ($n -ge 2) { $S.Notes.Add("$a 已连续 $n 晚因运行中被跳过$(if ($IgnoreRunningWake -contains $a) { '（bot 自身守护进程，不唤醒）' })。") }
+            elseif ($n -ge 2) { $S.Notes.Add("$a 已连续 $n 晚因运行中被跳过$(if ($IgnoreRunningWake -contains $a) { '（已配置忽略唤醒）' })。") }
         }
 
         # ───── 5. 清理 ─────
