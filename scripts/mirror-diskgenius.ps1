@@ -8,7 +8,7 @@
 #   4. create GitHub release  tag=diskgenius-zh-v<version>, upload both zips
 #   5. rewrite bucket/src manifest (version/url/hash), build, commit, push
 #
-# Prereqs: gh (authed), node + playwright-core (scripts/ has package.json),
+# Prereqs: gh (authed), node + playwright-core,
 #          local Edge, bun (for scripts/build.ts).
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -29,14 +29,30 @@ $x86 = "DG${clean}_x86.zip"
 $tmp = Join-Path $env:TEMP "diskgenius-mirror-$upstream"
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 
-# --- 3. download from lanzou (real Edge, non-headless) ---
+$depsDir = Join-Path $repoRoot 'workdir\diskgenius-deps'
+$depsModules = Join-Path $depsDir 'node_modules'
+if (-not (Test-Path (Join-Path $depsModules 'playwright-core'))) {
+    New-Item -ItemType Directory -Path $depsDir -Force | Out-Null
+    $depsPkg = Join-Path $depsDir 'package.json'
+    if (-not (Test-Path $depsPkg)) {
+        [System.IO.File]::WriteAllText($depsPkg, '{"private":true}', [System.Text.UTF8Encoding]::new($false))
+    }
+    npm --prefix $depsDir install playwright-core --silent
+    if ($LASTEXITCODE -ne 0) { throw 'playwright-core install failed' }
+}
+$prevNodePath = $env:NODE_PATH
 Push-Location $PSScriptRoot
-if (-not (Test-Path 'node_modules/playwright-core')) { npm i playwright-core --silent }
-node lanzou-dl.cjs DG64 (Join-Path $tmp $x64)
-if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'x64 download failed' }
-node lanzou-dl.cjs DG32 (Join-Path $tmp $x86)
-if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'x86 download failed' }
-Pop-Location
+try {
+    $env:NODE_PATH = if ($prevNodePath) { "$depsModules;$prevNodePath" } else { $depsModules }
+    node lanzou-dl.cjs DG64 (Join-Path $tmp $x64)
+    if ($LASTEXITCODE -ne 0) { throw 'x64 download failed' }
+    node lanzou-dl.cjs DG32 (Join-Path $tmp $x86)
+    if ($LASTEXITCODE -ne 0) { throw 'x86 download failed' }
+}
+finally {
+    $env:NODE_PATH = $prevNodePath
+    Pop-Location
+}
 $h64 = (Get-FileHash (Join-Path $tmp $x64) -Algorithm SHA256).Hash.ToLower()
 $h86 = (Get-FileHash (Join-Path $tmp $x86) -Algorithm SHA256).Hash.ToLower()
 Write-Host "x64 sha256=$h64"

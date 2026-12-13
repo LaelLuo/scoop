@@ -14,3 +14,4 @@ docs
 .codex
 
 workdir/
+node_modules/
