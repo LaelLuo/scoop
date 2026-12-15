@@ -3,7 +3,7 @@
 ## 仓库定位
 - Scoop AI Tooling Bucket，聚焦 AI IDE、Agent、MCP 工具与开发效率组件。
 - 生产清单位于 `bucket/`，**不可直接编辑**；一切改动需先修改 `src/bucket/*.json[c]`，再执行 `bun scripts/build.ts [--only <manifest>]` 生成产物。
-- 本仓库只放工程侧内容。目标、用户原话、决策与维护交接在管理库 `projects/scoop-admin/`（Playground 侧，独立 git），本仓 README 有入口。
+- 本仓库只放纯工程交付内容；项目管理、护栏与任务验收统一由 Berth（归泊）`project://scoop` 维护，协作遵循 `berth` 与 `berth-dev` 规范（原管理库已冷备为 `scoop-admin-20261215`）。
 
 ## 清单规范
 1. **源文件 (`src/bucket`)**
@@ -43,4 +43,4 @@
 3. CI/PR 前需执行构建与测试，避免 `bucket` 与 `src` 不一致。
 4. README 已记录 `src → bucket` 流程，如有新约定需同步更新文档。
 
-牢记：**修改 `bucket/` 无法通过审查**，必须回到 `src/` 源头修正。*** End Patch
+牢记：**修改 `bucket/` 无法通过审查**，必须回到 `src/` 源头修正。
