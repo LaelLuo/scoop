@@ -1,5 +1,5 @@
 {
-    "version": "1.27.4",
+    "version": "1.28.1",
     "description": "Google Gemini 官方独立桌面应用。",
     "homepage": "https://gemini.google.com/app/download",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://edgedl.me.gvt1.com/edgedl/diffgen-puffin/%7B533dd80c-942a-4464-b6a9-2e59428d784e%7D/9e0a8d6c520dd054fe183914148dd36e6c70f2fa7e599f04b123ba2901817a84#/dl.xz",
-            "hash": "9e0a8d6c520dd054fe183914148dd36e6c70f2fa7e599f04b123ba2901817a84"
+            "url": "https://edgedl.me.gvt1.com/edgedl/diffgen-puffin/%7B533dd80c-942a-4464-b6a9-2e59428d784e%7D/cda8ca3cf31f2f23f48a04297bbf2f1854f3b0bad1d95412598e561ddb16c6db#/dl.xz",
+            "hash": "cda8ca3cf31f2f23f48a04297bbf2f1854f3b0bad1d95412598e561ddb16c6db"
         },
         "arm64": {
-            "url": "https://edgedl.me.gvt1.com/edgedl/diffgen-puffin/%7B533dd80c-942a-4464-b6a9-2e59428d784e%7D/e5e461e2f534e4da7fd417cd9bf31087d3421f8fefa6fb1ed6c55700d36a30c9#/dl.xz",
-            "hash": "e5e461e2f534e4da7fd417cd9bf31087d3421f8fefa6fb1ed6c55700d36a30c9"
+            "url": "https://edgedl.me.gvt1.com/edgedl/diffgen-puffin/%7B533dd80c-942a-4464-b6a9-2e59428d784e%7D/ed4590b462e640b5ab823cbb22881a312dc678434802b45567bd75ad85b47f81#/dl.xz",
+            "hash": "ed4590b462e640b5ab823cbb22881a312dc678434802b45567bd75ad85b47f81"
         }
     },
     "pre_install": [
