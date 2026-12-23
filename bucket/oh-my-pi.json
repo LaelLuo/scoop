@@ -1,12 +1,12 @@
 {
-    "version": "19.8.11",
+    "version": "19.8.12",
     "description": "终端优先的 AI 编码代理，内置文件编辑、搜索、浏览器、子代理与会话能力",
     "homepage": "https://omp.sh/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-windows-x64.exe",
-            "hash": "a481c6a1e3268cee13edb900357d2ee79ae7d984306589b7b0cb09030bba5e2a"
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.12/omp-windows-x64.exe",
+            "hash": "31ac605a3a88a2ef26865a7ef1eaeea0ac92d5a2cb5a4a21fccfafe751c91b95"
         }
     },
     "bin": [
