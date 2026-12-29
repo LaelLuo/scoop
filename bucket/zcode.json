@@ -1,12 +1,12 @@
 {
-    "version": "4.2.2",
+    "version": "4.2.3",
     "description": "智谱 ZCode - GLM 官方适配的 AI 编程开发工具（IDE）。",
     "homepage": "https://zcode.z.ai/cn",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.2/windows-x64/ZCode-4.2.2-win-x64.exe#/dl.7z",
-            "hash": "a2d317ce9e18c2314db5af6ff1c4d4ea202d36ce41ff0c4a5427fbd0ce86d874"
+            "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/windows-x64/ZCode-4.2.3-win-x64.exe#/dl.7z",
+            "hash": "fe65ff3e58e2b19365070d63a72464a5433c5d458062268c73bbcf0f0b98e65e"
         }
     },
     "pre_install": [
