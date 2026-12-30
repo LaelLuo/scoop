@@ -1,12 +1,12 @@
 {
-    "version": "0.6.2",
+    "version": "0.6.3",
     "description": "An open-source workbench for always-on agents. One process, one SQLite file.",
     "homepage": "https://eta.0xfe.tech",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/0xfe-project/eta/releases/download/v0.6.2/eta-host-windows-x64.exe#/eta-host.exe",
-            "hash": "5f487293290ded9bc53c2b8362e349abdfebe70f0aa94a08c377f4eacc699766"
+            "url": "https://github.com/0xfe-project/eta/releases/download/v0.6.3/eta-host-windows-x64.exe#/eta-host.exe",
+            "hash": "8c3fc8b62385a2d154173403cf4a780898b754cca0e4a3deeed669b9b148bc4c"
         }
     },
     "bin": "eta-host.exe",
